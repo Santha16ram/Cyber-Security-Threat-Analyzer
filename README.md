@@ -27,8 +27,8 @@ Configuration lives in `server/.env` (see `server/.env.example`):
   - In Docker Compose, this is automatically overridden to `mongodb://mongodb:27017/cstas`.
   - For local development without Docker, use `mongodb://localhost:27017/cstas` (or your MongoDB Atlas SRV string).
 - `JWT_SECRET`: Strong random string used to sign JWTs.
-   Use This Below Command to generate the JWT Key :
-    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   - `Use This Below Command to generate the JWT Key :
+       - `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 - **Optional Threat Intelligence Keys** (works offline with built-in mock enrichment if left blank):
   - `VIRUSTOTAL_API_KEY`: Free key from [virustotal.com](https://www.virustotal.com/).
   - `ABUSEIPDB_API_KEY`: Free key from [abuseipdb.com](https://www.abuseipdb.com/).
