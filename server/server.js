@@ -7,7 +7,6 @@ const errorHandler = require('./middleware/errorHandler');
 const { apiLimiter } = require('./middleware/rateLimiter');
 
 validateEnv();
-connectDB();
 
 const app = express();
 
@@ -30,6 +29,11 @@ app.use('/api/admin', require('./routes/adminRoutes'));
 
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`CSTAS API server running on port ${PORT}`);
-});
+async function startServer() {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`CSTAS API server running on port ${PORT}`);
+  });
+}
+
+startServer();

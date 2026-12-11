@@ -9,15 +9,16 @@ A centralized MERN-stack security monitoring, threat analysis, and incident mana
 
 ## Quick Start with Docker (Recommended)
 1. Ensure **Docker Desktop** is running.
-2. Start all services:
+2. Copy `server/.env.example` to `server/.env` and set `JWT_SECRET` to a strong random value.
+3. Start all services:
    ```bash
    docker compose up --build -d
    ```
-3. Seed the database with default users, assets, and sample vulnerabilities:
+4. Seed the database with default users, assets, and sample vulnerabilities:
    ```bash
    docker compose exec server npm run seed
    ```
-4. Open the console at **http://localhost:3000**
+5. Open the console at **http://localhost:3000**
    - **Admin**: `admin@cstas.local` / `Admin@1234`
    - **Analyst**: `analyst@cstas.local` / `Analyst@1234`
 
